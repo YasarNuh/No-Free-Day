@@ -1,0 +1,33 @@
+NO FREE DAY – AI HAFIZA VE DAVRANIŞ GÜNCELLEMESİ
+
+PAKET İÇERİĞİ
+- index.html, sw.js, manifest.json, icons/: GitHub Pages uygulama dosyaları
+- cloudflare-worker/worker.js: Cloudflare Worker için yeni sunucu kodu
+
+1) GITHUB PAGES GÜNCELLEMESİ
+1. ZIP dosyasını bilgisayarında çıkar.
+2. GitHub'daki No Free Day deposunu aç.
+3. Depodaki index.html, sw.js ve manifest.json dosyalarını bu pakettekilerle değiştir.
+4. icons klasörünün içindeki dosyaları da aynı isimlerle güncelle.
+5. Değişiklikleri Commit et.
+
+2) CLOUDFLARE WORKER GÜNCELLEMESİ
+1. Cloudflare Dashboard > Workers & Pages bölümüne gir.
+2. nfd-ai Worker'ını aç ve Edit code seçeneğine gir.
+3. Bu paketteki cloudflare-worker/worker.js dosyasının tamamını kopyalayıp mevcut Worker kodunun yerine yapıştır.
+4. Deploy et.
+5. GROQ_API_KEY adlı mevcut Secret değişkenini silme veya kodun içine yazma. Worker aynı secret adını kullanmaya devam eder.
+
+ÖNEMLİ
+- Uygulamanın Worker adresi aynı bırakıldı: https://nfd-ai.yasarnuhdonma.workers.dev
+- Worker yalnızca https://yasarnuh.github.io kaynağına izin verecek şekilde ayarlı.
+- AI hafızası, sohbet geçmişi ve günlük kayıtlar cihazındaki IndexedDB alanında saklanır. Mesaj gönderdiğinde AI yanıtı oluşturmak için gerekli bağlam Worker'a iletilir.
+- AI kullanıcı bağlamı otomatik kullanılır; uygulama açılışında hedef/kişilik soruları sorulmaz.
+- Sohbet geçmişini AI ekranındaki “Sohbeti temizle” düğmesiyle silebilirsin.
+- AI erişimini kapatmak yeni AI isteklerini engeller; hafıza ve sohbet geçmişini otomatik silmez.
+
+GÜNCELLEME SONRASI
+- GitHub Pages'in yayınlanmasını bekle.
+- Uygulamayı tamamen kapatıp yeniden aç. Gerekirse tarayıcıda sayfayı yenile.
+- AI ekranında doğrudan erişim onayının ve sohbet alanının göründüğünü kontrol et.
+- Kayıt erişimi onayını verip kısa bir test mesajı gönder.
